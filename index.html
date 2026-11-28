@@ -149,8 +149,8 @@ var CFG={
   dari:"Avi", untuk:"Lily",
   supabaseUrl:"https://btorjrkazhrjqibukeax.supabase.co",
   supabaseKey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ0b3JqcmthemhyanFpYnVrZWF4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4MTE0NTQsImV4cCI6MjExMTM4NzQ1NH0.fNP6nCpOIRPTdZKPfuPLCHjPDqHmquS8AQYeGj125Cs",   // anon key (publik, aman karena RLS aktif)
-  tanggal:"2025-11-28",   // tanggal jadian (YYYY-MM-DD)
-  surat:"Satu tahun ini rasanya cepat sekali. Terima kasih sudah jadi tempat pulang, teman tertawa, dan alasan aku semangat. Website kecil ini isinya hal-hal yang ingin kita lakukan, tonton, dengar, dan obrolkan bareng. Semoga tahun kedua lebih seru lagi."
+  tanggal:"2025-11-29",   // tanggal jadian (YYYY-MM-DD)
+  surat:"Satu tahun ini rasanya cepat sekali. Terima kasih sudah jadi rumah, teman tertawa, dan alasan aku semangat. Website kecil ini isinya hal-hal yang ingin kita lakukan, tonton, dengar, dan obrolkan bareng. Semoga tahun kedua lebih seru lagi."
 };
 var DEEP=[
  "Sifat atau kebiasaan lama apa yang diam-diam udah kamu tinggalin setahun belakangan ini, dan rasanya gimana pas ngelepasin itu?",
@@ -409,22 +409,22 @@ function buildWatch(p){
 }
 function buildList(p,c){
   var key="done-"+c.id,done=store(key)||{};
-  var ul=document.createElement("ul");ul.className="list";
-  c.data.forEach(function(it,k){
-    var li=document.createElement("li");li.style.setProperty("--i",k);
-    li.innerHTML='<input type="checkbox" id="'+c.id+k+'"><label for="'+c.id+k+'"><b>'+esc(it.t)+"</b><small>"+esc(it.n)+'</small></label><span class="tag">'+c.tag+"</span>";
-    var cb=li.querySelector("input");
-    if(done[k]){cb.checked=true;li.classList.add("done")}
-    cb.onchange=function(){
-      li.classList.toggle("done",cb.checked);
-      done[k]=cb.checked;store(key,done);
-      if(cb.checked)burst();
-    };
-    ul.appendChild(li);
-  });
-  p.appendChild(ul);
+  // var ul=document.createElement("ul");ul.className="list";
+  // c.data.forEach(function(it,k){
+  //   var li=document.createElement("li");li.style.setProperty("--i",k);
+  //   li.innerHTML='<input type="checkbox" id="'+c.id+k+'"><label for="'+c.id+k+'"><b>'+esc(it.t)+"</b><small>"+esc(it.n)+'</small></label><span class="tag">'+c.tag+"</span>";
+  //   var cb=li.querySelector("input");
+  //   if(done[k]){cb.checked=true;li.classList.add("done")}
+  //   cb.onchange=function(){
+  //     li.classList.toggle("done",cb.checked);
+  //     done[k]=cb.checked;store(key,done);
+  //     if(cb.checked)burst();
+  //   };
+  //   ul.appendChild(li);
+  // });
+  // p.appendChild(ul);
   var n=document.createElement("p");n.className="note";
-  n.textContent="Centang kalau sudah kita lakukan bareng.";p.appendChild(n);
+  n.textContent="Ayo kita rencanakan!!!";p.appendChild(n);
 }
 (function(){
   var f=document.createElement("div");f.className="floaters";f.setAttribute("aria-hidden","true");
